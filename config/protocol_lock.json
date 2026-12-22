@@ -1,0 +1,8 @@
+{
+  "config_sha256": "408f0805d46ffa7e4aec56f67cd946c9a33968ed7e9ee81932c06dc7f4ffabe3",
+  "pilot_label_count": 4,
+  "pilot_manifest_sha256": "fa50f0e618ea08cee55a161249c0b28bb863a192f87bf52726a3d7699f91efb5",
+  "pilot_sample_count": 36,
+  "protocol_version": "v1",
+  "seed": 20261222
+}
