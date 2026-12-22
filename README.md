@@ -1,8 +1,16 @@
-# LabelCheck V1
+# LabelCheck — Industrial Barcode Readability Benchmark
 
-LabelCheck is a controlled, reproducible offline Python proof of concept that measures how simulated blur, contrast reduction, vertical occlusion, and rotation affect Code 128 barcode decoding reliability and evaluates whether a fixed CLAHE + unsharp-mask retry pipeline recovers initially unreadable samples.
+**Independent project using ZXing-C++ and OpenCV.**
 
-> **Scope & Independence Notice:** This is an independent portfolio project inspired by industrial print-and-apply labelling workflows. It is **not** a commissioned project, an Evolabel product, a hardware-verified verifier, or an ISO/IEC 15416 barcode quality grading tool.
+LabelCheck V1 is a controlled, reproducible offline Python proof of concept that measures how simulated blur, contrast reduction, vertical occlusion, and rotation affect Code 128 barcode decoding reliability and evaluates whether a fixed CLAHE + unsharp-mask retry pipeline recovers initially unreadable samples.
+
+> **Scope & Independence Notice:** This is an independent portfolio project inspired by industrial print-and-apply labelling workflows. It is **not** a commissioned project, an Evolabel product, an upstream ZXing-C++ contribution, a hardware-verified verifier, or an ISO/IEC 15416 barcode quality grading tool.
+
+## Open-Source Research Context
+
+This project relates to practical questions raised in the open-source barcode decoding community, notably **ZXing-C++ GitHub Discussion #1019** (*"Recommended pre-processing for 1D barcodes"*, 17 December 2025, https://github.com/zxing-cpp/zxing-cpp/discussions/1019), which discusses real-world challenges in decoding one-dimensional barcodes under image degradation and the potential value of image pre-processing.
+
+Identified as relevant technical context for this project, LabelCheck independently investigates related questions through controlled blur, contrast reduction, vertical occlusion, and rotation experiments—comparing baseline `zxing-cpp` decoding against a fixed CLAHE + unsharp-mask retry pipeline under a frozen synthetic protocol. LabelCheck was **not** commissioned by the ZXing-C++ maintainers, does **not** reproduce the images from Discussion #1019, and does **not** claim to resolve that discussion or constitute an upstream contribution.
 
 ## Architecture
 
@@ -67,9 +75,9 @@ Reproduce the full experimental workflow from the repository root:
 | `occlusion` | `severe` | 20 | 0 | 0 | 0.0% | 0.0% | 0 | 2.21 | 6.27 |
 | `rotation` | `mild` | 20 | 8 | 8 | 40.0% | 40.0% | 0 | 3.04 | 3.18 |
 | `rotation` | `severe` | 20 | 0 | 0 | 0.0% | 0.0% | 0 | 4.99 | 12.95 |
-| **`all`** | **`all`** | **180** | **88** | **88** | **48.9%** | **48.9%** | **0** | **2.69** | **4.36** |
+| **`all`** | **`all`** | **180** | **88** | **88** | **48.89%** | **48.89%** | **0** | **2.6894** | **4.3617** |
 
-**Key observed finding (honest negative result for enhancement):** Under the frozen V1 protocol, the fixed CLAHE + unsharp retry recovered **0 of 80** initially unreadable samples (`0.00 pp` change in overall correct rate) while increasing overall median per-image processing time from `2.69 ms` to `4.36 ms` (+1.67 ms overall; ~2.6×–3.4× slower on unreadable samples that triggered the retry). Additionally, `rotation/mild` (`±10°`) produced `12/20` `ambiguous` results where ZXing-C++ returned both the true payload and a spurious checksum-passing read from skewed scanlines, illustrating why multi-detection ambiguity handling is necessary. Full analysis is recorded in [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md).
+**Key observed finding (honest negative result for enhancement):** Under the frozen V1 protocol, the fixed CLAHE + unsharp retry recovered **0 of 80** initially unreadable samples (`0.00 pp` change in overall correct rate: `88/180` = `48.89%` for both baseline and enhanced) while increasing overall median per-image processing time from `2.6894 ms` to `4.3617 ms` (+1.6723 ms overall; ~2.6×–3.4× slower on unreadable samples that triggered the retry). Additionally, `rotation/mild` (`±10°`) produced `12/20` `ambiguous` results where ZXing-C++ returned both the true payload and a spurious checksum-passing read from skewed scanlines, illustrating why multi-detection ambiguity handling is necessary. Full analysis is recorded in [docs/FINAL_REPORT.md](docs/FINAL_REPORT.md).
 
 ## Synthetic Labels vs. Automated Readability Verification
 

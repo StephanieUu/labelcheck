@@ -1,9 +1,18 @@
 # LabelCheck V1 Final Report
 
-**Project:** LabelCheck — Controlled Offline Code 128 Barcode Inspection & Benchmark  
+**Project:** LabelCheck — Industrial Barcode Readability Benchmark  
+**Positioning:** Independent project using ZXing-C++ and OpenCV.  
 **Protocol Version:** `v1` (Frozen 2026-12-22)  
 **Benchmark Run Date (UTC):** `2026-12-22T21:44:14Z`  
-**Status:** Independent portfolio proof of concept (not affiliated with Evolabel or any industrial deployment)
+**Status:** Independent portfolio proof of concept (not affiliated with Evolabel, not commissioned by ZXing-C++ maintainers, and not an industrial deployment)
+
+---
+
+## 0. Open-Source Research Context
+
+Relevant technical context for this project includes **ZXing-C++ GitHub Discussion #1019** (*"Recommended pre-processing for 1D barcodes"*, 17 December 2025, https://github.com/zxing-cpp/zxing-cpp/discussions/1019), which highlights practical challenges in decoding one-dimensional barcodes under image degradation and examines whether image pre-processing helps recover unreadable inputs.
+
+LabelCheck independently investigates related questions through controlled blur, contrast reduction, vertical occlusion, and rotation experiments—comparing baseline `zxing-cpp` 3.0.0 Code 128 decoding against a fixed CLAHE + unsharp-mask retry pipeline under a SHA-256-frozen synthetic protocol. This discussion is cited solely as relevant technical context: LabelCheck was not commissioned by the ZXing-C++ maintainers, does not reproduce their original images, does not claim to resolve the discussion, and is not an upstream contribution.
 
 ---
 
@@ -38,7 +47,7 @@ Across the frozen formal test set of **180 synthetic Code 128 images** (20 uniqu
 | `occlusion` | `severe` | 20 | 0 | 20 | 0 | 0 | 0.0% | 2.21 | 0 | 20 | 0 | 0 | 0.0% | 6.27 | 0 |
 | `rotation` | `mild` | 20 | 8 | 0 | 0 | 12 | 40.0% | 3.04 | 8 | 0 | 0 | 12 | 40.0% | 3.18 | 0 |
 | `rotation` | `severe` | 20 | 0 | 20 | 0 | 0 | 0.0% | 4.99 | 0 | 20 | 0 | 0 | 0.0% | 12.95 | 0 |
-| **`all`** | **`all`** | **180** | **88** | **80** | **0** | **12** | **48.9%** | **2.69** | **88** | **80** | **0** | **12** | **48.9%** | **4.36** | **0** |
+| **`all`** | **`all`** | **180** | **88** | **80** | **0** | **12** | **48.89%** | **2.6894** | **88** | **80** | **0** | **12** | **48.89%** | **4.3617** | **0** |
 
 ---
 
