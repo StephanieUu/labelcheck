@@ -1,0 +1,5 @@
+# Preserve exact bytes (disable Git line-ending conversion) for SHA-256-verified artifacts.
+config/benchmark.json -text
+config/protocol_lock.json -text
+results/results.csv -text
+results/summary.csv -text
