@@ -1,0 +1,11 @@
+condition,severity,n,baseline_correct,baseline_unreadable,baseline_incorrect,baseline_ambiguous,baseline_correct_rate,baseline_median_ms,enhanced_correct,enhanced_unreadable,enhanced_incorrect,enhanced_ambiguous,enhanced_correct_rate,enhanced_median_ms,recovered_count
+clean,none,20,20,0,0,0,1.0,1.91315,20,0,0,0,1.0,1.8620999999999999,0
+blur,mild,20,20,0,0,0,1.0,1.8658000000000001,20,0,0,0,1.0,1.82015,0
+blur,severe,20,0,20,0,0,0.0,1.6362,0,20,0,0,0.0,5.4829,0
+low_contrast,mild,20,20,0,0,0,1.0,1.9976,20,0,0,0,1.0,1.881,0
+low_contrast,severe,20,20,0,0,0,1.0,1.8672,20,0,0,0,1.0,1.84645,0
+occlusion,mild,20,0,20,0,0,0.0,2.095,0,20,0,0,0.0,6.349500000000001,0
+occlusion,severe,20,0,20,0,0,0.0,2.2111,0,20,0,0,0.0,6.26815,0
+rotation,mild,20,8,0,0,12,0.4,3.04065,8,0,0,12,0.4,3.1765499999999998,0
+rotation,severe,20,0,20,0,0,0.0,4.9866,0,20,0,0,0.0,12.95295,0
+all,all,180,88,80,0,12,0.4888888888888889,2.6894,88,80,0,12,0.4888888888888889,4.3617,0

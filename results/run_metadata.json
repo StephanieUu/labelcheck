@@ -1,0 +1,24 @@
+{
+  "benchmark_repeats": 3,
+  "config_sha256": "408f0805d46ffa7e4aec56f67cd946c9a33968ed7e9ee81932c06dc7f4ffabe3",
+  "dependencies": {
+    "Pillow": "13.0.0",
+    "numpy": "2.5.5",
+    "opencv-python-headless": "5.1.0.95",
+    "pandas": "3.1.2",
+    "pytest": "9.2.0",
+    "streamlit": "1.69.0",
+    "zxing-cpp": "3.0.0"
+  },
+  "formal_sample_count": 180,
+  "pilot_manifest_sha256": "fa50f0e618ea08cee55a161249c0b28bb863a192f87bf52726a3d7699f91efb5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "protocol_lock_sha256": "44b80cd544e6bf25b7846c91300dbbd4c2c8fd410008c9d1b68ed8b731e11f95",
+  "protocol_version": "v1",
+  "python_version": "3.13.16",
+  "results_csv_sha256": "cde663563b86dcd1cea998dfbb5f1c1db788c98ee6656327cdabbda2d3ca9547",
+  "run_date_utc": "2026-12-22T21:44:14Z",
+  "seed": 20261222,
+  "summary_csv_sha256": "d093431609efdafaa9f9fa75137d11db932b862fbe188e778062a32a7e47f027",
+  "test_manifest_sha256": "1b6e5cd7e68308c504a6128333b5eb27ca1860a0616fd033a029d729d7e11c54"
+}
